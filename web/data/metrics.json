@@ -1,0 +1,66 @@
+{
+ "seed": 3,
+ "split": "by collateral-asset group (chain:collateral address); test 30pct of groups, val 20pct of remaining groups",
+ "test_auc_int": 0.9865116200427773,
+ "test_auc_float": 0.9865390955895407,
+ "test_auc_prestuck_vs_neg": 0.9574189574189574,
+ "val_auc": 0.9855424274973147,
+ "threshold_out_int": 245132654,
+ "threshold_note": "chosen to max F1 on validation groups; out scale 1e8",
+ "test_precision": 0.9385964912280702,
+ "test_recall": 0.9525222551928784,
+ "test_tp_fp_fn": [
+  321,
+  21,
+  16
+ ],
+ "test_prestuck_precision": 0.7341772151898734,
+ "test_prestuck_recall": 0.7837837837837838,
+ "test_prestuck_tp_fp_fn": [
+  58,
+  21,
+  16
+ ],
+ "baseline_auc_util_only_test": 0.9636118085672982,
+ "baseline_auc_premium_only_test": 0.6821924640915739,
+ "baseline_auc_util_only_prestuck": 0.8722279972279973,
+ "counts": {
+  "all": {
+   "rows_pos": 1590,
+   "rows_neg": 2651,
+   "markets_pos": 54,
+   "markets_neg": 354,
+   "groups": 224
+  },
+  "train": {
+   "rows_pos": 1078,
+   "rows_neg": 1683,
+   "markets_pos": 35,
+   "markets_neg": 223,
+   "groups": 126
+  },
+  "val": {
+   "rows_pos": 175,
+   "rows_neg": 266,
+   "markets_pos": 6,
+   "markets_neg": 36,
+   "groups": 31
+  },
+  "test": {
+   "rows_pos": 337,
+   "rows_neg": 702,
+   "markets_pos": 13,
+   "markets_neg": 95,
+   "groups": 67
+  }
+ },
+ "cv5_auc_by_group": [
+  0.9885,
+  0.9935,
+  0.9484,
+  0.9589,
+  0.9553
+ ],
+ "cv5_auc_mean": 0.96892822286132,
+ "control_shuffled_label_test_auc": 0.8430110663048348
+}

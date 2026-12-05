@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sift | a neural network inside a Reactive contract, read live</title>
+<meta name="description" content="Sift scores every Morpho Blue market with a 4-8-1 neural network inside a Reactive contract and moves its vault out of traps within seconds. Live readout from Base Sepolia and Reactive Lasna.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@300;400;500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#dcdddb;--panel:#e8e9e6;--panel2:#f1f1ee;--ink:#14171a;--mute:#5d6266;--rule:#b9bcb9;--rule2:#cdcfcc;--hot:#e0451b;--hot2:#f4c9bb;--ok:#0d6e63;--mono:'Martian Mono',ui-monospace,Menlo,monospace;--sans:'Instrument Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg)}
+body{font:14px/1.45 var(--sans);color:var(--ink);background:var(--bg);background-image:linear-gradient(var(--rule2) 1px,transparent 1px),linear-gradient(90deg,var(--rule2) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px}
+a{color:inherit}
+.wrap{max-width:1400px;margin:0 auto;padding:0 20px 40px}
+.mono{font-family:var(--mono)}
+.lab{font:500 10px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+.bar-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:2px solid var(--ink);margin-bottom:14px;background:var(--bg)}
+.brand{display:flex;align-items:baseline;gap:12px}
+.brand b{font:700 22px/1 var(--mono);letter-spacing:-.04em}
+.brand span{font:400 11px var(--mono);color:var(--mute);letter-spacing:.04em}
+.status{display:flex;gap:18px;align-items:center;font:400 11px var(--mono);flex-wrap:wrap}
+.status i{font-style:normal;color:var(--mute)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px;vertical-align:0}
+.dot.tick{animation:tick 0.9s ease-out}
+@keyframes tick{0%{box-shadow:0 0 0 0 rgba(13,110,99,.7)}100%{box-shadow:0 0 0 9px rgba(13,110,99,0)}}
+.dot.err{background:var(--hot)}
+.links a{font:500 11px var(--mono);text-decoration:none;border:1px solid var(--ink);padding:5px 9px;margin-left:6px}
+.links a:hover{background:var(--ink);color:var(--panel)}
+.grid{display:grid;gap:14px}
+.panel{background:var(--panel);border:1px solid var(--ink);position:relative}
+.panel>h2{font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:8px 12px;border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;background:var(--panel2)}
+.panel>h2 em{font-style:normal;color:var(--mute)}
+.pad{padding:12px}
+.row1{grid-template-columns:5fr 7fr}
+.problem p{font:500 19px/1.3 var(--sans);letter-spacing:-.01em;margin-bottom:10px}
+.problem p+p{color:var(--mute);font-weight:400}
+.problem .src{font:400 11px/1.5 var(--mono);color:var(--mute);margin-top:12px;border-top:1px solid var(--rule);padding-top:8px}
+.loop{display:grid;grid-template-columns:1fr 78px 1fr 78px 1fr;align-items:stretch;padding:12px}
+.node{border:1px solid var(--ink);background:var(--panel2);padding:10px;font-size:12px}
+.node .chain{font:700 10px var(--mono);letter-spacing:.08em;display:inline-block;padding:3px 6px;margin-bottom:8px}
+.chain.base{background:var(--ink);color:var(--panel)}
+.chain.lasna{border:1px solid var(--ink)}
+.node h3{font:600 13px/1.25 var(--mono);margin-bottom:6px}
+.node ul{list-style:none;padding:0;color:var(--mute);font-size:11.5px;line-height:1.5}
+.node li:before{content:"+ ";color:var(--ink)}
+.node a{font:400 10px var(--mono)}
+.arrow{position:relative;display:flex;align-items:center;justify-content:center}
+.arrow:before{content:"";position:absolute;left:0;right:8px;top:50%;height:2px;background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 12px);background-size:12px 2px;animation:flow 0.6s linear infinite}
+.arrow:after{content:"";position:absolute;right:0;top:50%;margin-top:-5px;border-left:9px solid var(--ink);border-top:5px solid transparent;border-bottom:5px solid transparent}
+@keyframes flow{to{background-position:12px 0}}
+.arrow span{position:absolute;top:calc(50% + 8px);font:400 8.5px/1.25 var(--mono);color:var(--mute);text-align:center;width:76px}
+.latency{grid-column:1/-1;margin-top:12px;border-top:1px dashed var(--ink);padding-top:10px;display:flex;flex-wrap:wrap;gap:4px 22px;align-items:baseline;font:400 10.5px var(--mono);color:var(--mute)}
+.latency b{font:700 22px var(--mono);color:var(--ink);letter-spacing:-.03em;white-space:nowrap}
+.latency #latSrc{flex-basis:100%;font-size:9.5px}
+.cards{grid-template-columns:repeat(3,1fr)}
+.card{cursor:pointer;transition:box-shadow .2s}
+.card.sel{box-shadow:5px 5px 0 var(--ink)}
+.card .head{display:flex;justify-content:space-between;align-items:flex-start;padding:12px 12px 4px}
+.card .head h3{font:700 20px/1 var(--mono);letter-spacing:-.04em}
+.card .head small{display:block;font:400 10px var(--mono);color:var(--mute);margin-top:5px}
+.verdict{font:700 11px var(--mono);letter-spacing:.06em;padding:5px 8px;border:1.5px solid var(--ok);color:var(--ok);white-space:nowrap}
+.verdict.hot{background:var(--hot);color:#fff;border-color:var(--hot);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 4px var(--hot2)}}
+.score{padding:6px 12px 2px}
+.score .big{font:300 38px/1 var(--mono);letter-spacing:-.06em;display:flex;align-items:baseline;gap:8px}
+.score .big small{font:400 10px var(--mono);color:var(--mute);letter-spacing:0}
+.track{position:relative;height:26px;background:var(--panel2);border:1px solid var(--ink);margin-top:22px}
+.track .zone{position:absolute;top:0;bottom:0;right:0;background:repeating-linear-gradient(135deg,var(--hot2) 0 3px,transparent 3px 7px)}
+.track .fill{position:absolute;left:0;top:5px;bottom:5px;background:var(--ink);transition:width .9s cubic-bezier(.2,.8,.2,1),background .3s}
+.track .fill.hot{background:var(--hot)}
+.track .line{position:absolute;top:-8px;bottom:-1px;width:2px;background:var(--hot)}
+.track .exitlab{position:absolute;font:700 9px var(--mono);color:var(--hot);top:-20px;transform:translateX(-50%);white-space:nowrap}
+.ticks{position:relative;height:16px;font:400 8.5px var(--mono);color:var(--mute)}
+.ticks span{position:absolute;transform:translateX(-50%);top:3px}
+.ticks span:before{content:"";position:absolute;left:50%;top:-3px;height:3px;border-left:1px solid var(--mute)}
+.feat{padding:14px 12px 4px}
+.feat .f{display:grid;grid-template-columns:150px 1fr 62px;gap:8px;align-items:center;padding:4px 0;border-top:1px solid var(--rule)}
+.feat .f .n{font:500 10.5px var(--mono)}
+.feat .f .n small{display:block;color:var(--mute);font-weight:400;font-size:9px}
+.feat .f .v{font:500 13px var(--mono);text-align:right}
+.mini{position:relative;height:8px;background:var(--rule2)}
+.mini i{position:absolute;top:0;bottom:0;background:var(--ink);transition:left .8s,width .8s}
+.mini i.neg{background:var(--hot)}
+.mini .z{position:absolute;top:-2px;bottom:-2px;width:1px;background:var(--ink)}
+.kv{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink);margin-top:8px;font:400 10.5px var(--mono)}
+.kv div{padding:6px 12px;border-right:1px solid var(--rule)}
+.kv div:nth-child(2n){border-right:0}
+.kv div:nth-child(n+3){border-top:1px solid var(--rule)}
+.kv b{display:block;font:500 12.5px var(--mono);margin-top:2px}
+.row3{grid-template-columns:7fr 5fr}
+.netwrap{display:block}
+.net{padding:6px}
+.net svg{width:100%;height:auto;display:block}
+.sel-tabs{display:flex;gap:0}
+.sel-tabs button{font:500 10px var(--mono);border:1px solid var(--ink);background:transparent;padding:4px 9px;margin-left:-1px;cursor:pointer;color:var(--ink)}
+.sel-tabs button.on{background:var(--ink);color:var(--panel)}
+.wt{font:400 10.5px var(--mono);border-collapse:collapse;width:100%}
+.wt th{font-weight:500;color:var(--mute);text-align:right;padding:2px 4px;font-size:9px}
+.wt td{text-align:right;padding:2px 4px;border-top:1px solid var(--rule2);font-variant-numeric:tabular-nums}
+.wt td.z{color:#a3a7a8}
+.wt td.n{color:var(--hot)}
+.wt td:first-child,.wt th:first-child{text-align:left;color:var(--mute);white-space:nowrap}
+.chk{font:400 10.5px var(--mono);padding:8px 12px;border-top:1px solid var(--ink);background:var(--panel2)}
+.chk b.ok{color:var(--ok)} .chk b.bad{color:var(--hot)}
+.metric{display:grid;grid-template-columns:178px 1fr 74px;gap:8px;align-items:center;margin:5px 0;font:400 10.5px var(--mono)}
+.metric .m{position:relative;height:12px;background:var(--rule2)}
+.metric .m i{position:absolute;left:0;top:0;bottom:0;background:var(--rule);border-right:2px solid var(--mute)}
+.metric.us .m i{background:var(--ink);border-color:var(--ink)}
+.metric span:last-child{text-align:right;font-weight:500}
+.mhead{font:700 10px var(--mono);letter-spacing:.08em;margin:12px 0 4px;padding-top:8px;border-top:1px solid var(--ink)}
+.mhead:first-child{margin-top:0;border:0;padding:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+.stats div{padding:8px 10px;border-right:1px solid var(--rule);font:400 9.5px var(--mono);color:var(--mute)}
+.stats div:last-child{border:0}
+.stats b{display:block;font:500 17px var(--mono);color:var(--ink);letter-spacing:-.04em}
+.row4{grid-template-columns:7fr 5fr}
+table.ev{width:100%;border-collapse:collapse;font:400 11px var(--mono)}
+table.ev td,table.ev th{padding:6px 10px;border-top:1px solid var(--rule);text-align:left;vertical-align:top}
+table.ev th{font-size:9px;color:var(--mute);font-weight:500;letter-spacing:.08em;text-transform:uppercase;border-top:0}
+table.ev tr.key td{background:#f6efe9}
+table.ev tr.key td:first-child{box-shadow:inset 3px 0 var(--hot)}
+.tag{font:700 9px var(--mono);padding:2px 5px;letter-spacing:.06em}
+.tag.base{background:var(--ink);color:var(--panel)} .tag.lasna{border:1px solid var(--ink)}
+.v-ok{color:var(--ok)} .v-na{color:var(--mute)}
+.pos{display:grid;grid-template-columns:70px 1fr;gap:8px;align-items:center;margin:6px 0;font:400 10.5px var(--mono)}
+.pos .stack{display:flex;flex-direction:column;gap:3px}
+.pos .b{height:11px;position:relative;background:var(--rule2)}
+.pos .b i{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+.pos .b i.pre{background:var(--rule);border-right:1px solid var(--mute)}
+.pos .b i.now{background:var(--ok)}
+.pos .b em{position:absolute;left:calc(var(--w) + 6px);top:-1px;font:400 9.5px var(--mono);font-style:normal;white-space:nowrap}
+.legend{display:flex;gap:14px;font:400 9.5px var(--mono);color:var(--mute);margin-bottom:6px}
+.legend i{display:inline-block;width:10px;height:8px;margin-right:4px}
+.row5{grid-template-columns:1fr 1fr}
+.feed{font:400 11px var(--mono);max-height:340px;overflow:auto}
+.feed .e{display:grid;grid-template-columns:78px 112px 1fr;gap:8px;padding:6px 12px;border-top:1px solid var(--rule)}
+.feed .e:first-child{border-top:0}
+.feed .e.new{animation:newrow 2.2s ease-out}
+@keyframes newrow{from{background:#f7d9cc}to{background:transparent}}
+.feed .t{font-weight:700;font-size:10.5px}
+.feed .t.hot{color:var(--hot)}
+.feed .d{color:var(--mute);word-break:break-word}
+.feed .d b{color:var(--ink);font-weight:500}
+.feed .blk a{text-decoration:none;border-bottom:1px dotted var(--mute)}
+.feed .blk small{display:block;color:var(--mute);font-size:9px}
+.feedmeta{font:400 10px var(--mono);color:var(--mute);padding:7px 12px;border-top:1px solid var(--ink);background:var(--panel2)}
+.addr{display:grid;grid-template-columns:repeat(4,1fr);gap:0;font:400 10px var(--mono)}
+.addr div{padding:7px 10px;border-right:1px solid var(--rule);border-top:1px solid var(--rule)}
+.addr b{display:block;color:var(--mute);font-weight:400;font-size:9px;letter-spacing:.06em;text-transform:uppercase}
+.addr a{word-break:break-all}
+footer{margin-top:14px;font:400 10px var(--mono);color:var(--mute);display:flex;justify-content:space-between}
+@media (max-width:1100px){.row1,.row3,.row4,.row5,.cards,.netwrap{grid-template-columns:1fr}.loop{grid-template-columns:1fr}.arrow{height:40px}.arrow:before{left:50%;right:auto;width:2px;height:auto;top:0;bottom:8px;background:repeating-linear-gradient(0deg,var(--ink) 0 6px,transparent 6px 12px)}.arrow:after{right:auto;left:50%;top:auto;bottom:0;margin:0 0 0 -5px;border:5px solid transparent;border-top:9px solid var(--ink);border-bottom:0}.arrow span{display:none}.addr{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script>window.__errs=[];addEventListener('error',e=>__errs.push('error: '+e.message));addEventListener('unhandledrejection',e=>__errs.push('rejection: '+(e.reason&&e.reason.message||e.reason)));['error','warn'].forEach(k=>{const o=console[k];console[k]=(...a)=>{__errs.push(k+': '+a.join(' '));o.apply(console,a)}});</script>
+<div class="wrap">
+<div class="bar-top">
+  <div class="brand"><b>SIFT</b><span>neural readout / Reactive Meets AI</span></div>
+  <div class="status">
+    <span><span class="dot" id="dot"></span><i>live</i> <span id="age">connecting</span></span>
+    <span><i>Base Sepolia</i> #<span id="bBlk">-</span></span>
+    <span><i>Lasna</i> #<span id="lBlk">-</span></span>
+    <span class="links"><a href="https://github.com/kaverimeshram/sift-reactive">repo</a></span>
+  </div>
+</div>
+
+<div class="grid row1">
+  <section class="panel problem"><h2>The problem <em>lending follows utilization</em></h2>
+    <div class="pad">
+      <p>When a collateral token breaks, utilization spikes while the oracle keeps quoting the old price, so the failing market looks like the best place to lend.</p>
+      <p>Sift reads utilization, how fast it moved and the oracle gap on every event, with a neural network inside a Reactive contract, and moves the vault out within seconds.</p>
+      <div class="src">Resolv, March 2026: over $6M routed into impaired markets. Stream sdeUSD and the Resolv markets: price feeds frozen while borrowers drained USDC. GUARD and REMIT on Base: stuck since 2026-11-05.</div>
+    </div>
+  </section>
+  <section class="panel"><h2>The loop <em>origin event, react(), callback</em></h2>
+    <div class="loop">
+      <div class="node"><span class="chain base">BASE SEPOLIA</span><h3>1. Origin event</h3>
+        <ul><li>Morpho Blue Supply, Withdraw, Borrow, Repay, AccrueInterest</li><li>Uniswap v3 Swap of each collateral</li><li>Oracle PriceSet pushes</li></ul></div>
+      <div class="arrow"><span>20 subscriptions</span></div>
+      <div class="node"><span class="chain lasna">REACTIVE LASNA</span><h3>2. react()</h3>
+        <ul><li>Updates the market's live state</li><li>Recomputes 4 features for every market</li><li>Runs the 4-8-1 network, decides</li></ul>
+        <a id="lnReactive" href="#">SiftReactive</a></div>
+      <div class="arrow"><span>callback<br>1,200,000 gas</span></div>
+      <div class="node"><span class="chain base">BASE SEPOLIA</span><h3>3. Callback</h3>
+        <ul><li>SiftVault.rebalance() from the callback proxy only</li><li>Withdraws from the trap market</li><li>Supplies the safest market</li></ul>
+        <a id="lnVault" href="#">SiftVault</a></div>
+      <div class="latency"><span>recorded run: origin event to callback landed in</span><b id="latBlocks">7 blocks</b><b id="latSec">1 s</b><span id="latSrc"></span></div>
+    </div>
+  </section>
+</div>
+
+<div style="height:14px"></div>
+<div class="grid cards" id="cards"></div>
+
+<div style="height:14px"></div>
+<div class="grid row3">
+  <section class="panel"><h2>The network <em>4-8-1 ReLU, integer weights x1e4, read from weights.json</em>
+    <span class="sel-tabs" id="tabs"></span></h2>
+    <div class="netwrap">
+      <div class="net"><svg id="net" viewBox="0 0 640 300"></svg></div>
+      <div style="border-top:1px solid var(--ink);padding:8px 12px"><table class="wt" id="wt"></table></div>
+    </div>
+    <div class="chk" id="chk">replica check pending</div>
+  </section>
+  <section class="panel"><h2>Model metrics <em>model/metrics.json</em></h2>
+    <div class="pad" id="metrics"></div>
+    <div class="stats" id="stats"></div>
+  </section>
+</div>
+
+<div style="height:14px"></div>
+<div class="grid row4">
+  <section class="panel"><h2>Recorded full loop <em>every hash links to its explorer; blocks re-read live</em></h2>
+    <table class="ev" id="ev"></table>
+  </section>
+  <section class="panel"><h2>Vault position per market <em>tUSD, before, after, now</em></h2>
+    <div class="pad"><div class="legend"><span><i style="background:var(--rule)"></i>before drain</span><span><i style="background:var(--ink)"></i>after callback</span><span><i style="background:var(--ok)"></i>now, live</span></div><div id="pos"></div>
+    <div class="lab" style="margin-top:14px;line-height:1.6">Market 2 held 110,000 supplied against 100,100 borrowed. The vault took the 9,900 of cash it could still reach. The rest was never exposed to the next drain.</div></div>
+  </section>
+</div>
+
+<div style="height:14px"></div>
+<div class="grid row5">
+  <section class="panel"><h2>Vault events <em>Base Sepolia, eth_getLogs</em><span id="fbN"></span></h2><div class="feed" id="feedB"></div><div class="feedmeta" id="metaB"></div></section>
+  <section class="panel"><h2>Reactive events <em>Lasna, eth_getLogs</em><span id="flN"></span></h2><div class="feed" id="feedL"></div><div class="feedmeta" id="metaL"></div></section>
+</div>
+
+<div style="height:14px"></div>
+<section class="panel"><h2>Deployed contracts <em>deployments/all.json</em></h2><div class="addr" id="addr"></div></section>
+<footer><span>Sift. A neural network scores every Morpho Blue market on every event.</span><span>No backend. Every number above is an eth_call or eth_getLogs from the public RPCs.</span></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

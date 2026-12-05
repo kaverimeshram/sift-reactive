@@ -1,5 +1,7 @@
 # Sift
 
+**Live demo: [sift-reactive.vercel.app](https://sift-reactive.vercel.app)**, a lab readout of the model and both contracts, read live from Base Sepolia and Reactive Lasna.
+
 Sift runs a neural network inside a Reactive contract. It scores every Morpho Blue market on every event, and its vault moves lenders out of the markets the model calls traps, within seconds.
 
 Track: Reactive Meets AI.

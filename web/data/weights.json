@@ -1,0 +1,88 @@
+{
+ "W1": [
+  [
+   95234,
+   0,
+   692,
+   -4547
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   114077,
+   0,
+   829,
+   -5447
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   114346,
+   0,
+   831,
+   -5453
+  ],
+  [
+   0,
+   0,
+   0,
+   132428
+  ]
+ ],
+ "B1": [
+  -839175406,
+  -9558826,
+  -6975557,
+  -1005258202,
+  -15068585,
+  2927011,
+  -1007642945,
+  -1134296756
+ ],
+ "W2": [
+  20922,
+  0,
+  0,
+  25062,
+  0,
+  0,
+  25121,
+  11438
+ ],
+ "B2": -361008839,
+ "threshold": 245132654,
+ "spec": {
+  "features": [
+   "util_bps",
+   "util_delta_bps",
+   "oracle_premium_bps",
+   "lltv_bps"
+  ],
+  "inputs": "integer bps",
+  "hidden": "relu(trunc((W1.x+B1)/10000)), 8 units; W1[:,0:3]>=0 and W2>=0 so out is non-decreasing in util, util_delta, oracle_premium",
+  "out": "W2.hidden+B2",
+  "scales": "W1,W2 x1e4; B1,B2,threshold x1e8",
+  "flag": "out>=threshold",
+  "chain_clamp": "oracle_premium_bps clamped to [-5000,50000]"
+ }
+}

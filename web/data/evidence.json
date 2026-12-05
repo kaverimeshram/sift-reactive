@@ -1,0 +1,68 @@
+{
+ "steps": [
+  {
+   "k": "setup",
+   "chain": "base",
+   "label": "Vault deposit, 30,000 tUSD split across 3 markets",
+   "tx": "0x6be83381dcb2f9eea0793933f9cfd516ff49cfa42dfdbcd24f8b5a4e57de74cf"
+  },
+  {
+   "k": "setup",
+   "chain": "base",
+   "label": "Ordinary borrow, market 0, 40,000 tUSD",
+   "tx": "0x33eead7d240593b819fb42e059fb573d872eb1fc70a8101c34ef09707a7ae398"
+  },
+  {
+   "k": "setup",
+   "chain": "base",
+   "label": "Ordinary borrow, market 1, 40,000 tUSD",
+   "tx": "0x40131824b7487b109cf4d501688c185659542ec33391e65de1e41ac31b87ada0"
+  },
+  {
+   "k": "setup",
+   "chain": "base",
+   "label": "Ordinary borrow, market 2, 40,000 tUSD",
+   "tx": "0xc6385fb4c76f28e3d16be0274926a5fc3b58df45b1965380d7f7206b65daa212"
+  },
+  {
+   "k": "dump",
+   "chain": "base",
+   "label": "tUSR dumped on Uniswap v3, oracle still says $1",
+   "tx": "0x6f17fb47f73340bcbfb8f5be263cb4dc10ff2f77118440e19ef32771cb60be72"
+  },
+  {
+   "k": "origin",
+   "chain": "base",
+   "label": "Origin event: drain borrow of 60,100 tUSD on market 2",
+   "tx": "0x9faad86d5fe0bbb68766fd23934309ad8298d30ce28cf0a8ec63535ce6e33a57",
+   "block": 67824448,
+   "ts": 1796486758
+  },
+  {
+   "k": "react",
+   "chain": "lasna",
+   "label": "react() scores all three markets, requests the callback",
+   "tx": "0xadd899c292a5e648be1af5a4068f7f986f2ae272c25185ec1b49894ab4c18231",
+   "block": 10024847,
+   "ts": 1796486758
+  },
+  {
+   "k": "callback",
+   "chain": "base",
+   "label": "Callback: SiftVault.rebalance() moves 9,900 tUSD from market 2 to market 0",
+   "tx": "0xf3dccb856778076cc217bde33c8fda4112a05129bc62bb2eeacc287766fa6f64",
+   "block": 67824455,
+   "ts": 1796486759
+  }
+ ],
+ "before": [
+  10000,
+  10000,
+  10000
+ ],
+ "after": [
+  19900,
+  10000,
+  100
+ ]
+}
