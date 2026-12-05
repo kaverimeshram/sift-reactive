@@ -3,3 +3,7 @@ cache/
 .env
 node_modules/
 broadcast/*/31337/
+model/raw_*
+model/oracle_cache.json
+model/__pycache__/
+model/fetch.log
