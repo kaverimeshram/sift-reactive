@@ -32,7 +32,7 @@ https://github.com/kaverimeshram/sift-reactive
 
 ## Demo video
 
-https://github.com/kaverimeshram/sift-reactive/blob/master/demo/demo.mp4 (2 minutes 26 seconds)
+https://github.com/kaverimeshram/sift-reactive/blob/master/demo/demo.mp4 (2 minutes 39 seconds)
 
 ## Deployed contracts
 
