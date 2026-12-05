@@ -7,3 +7,4 @@ model/raw_*
 model/oracle_cache.json
 model/__pycache__/
 model/fetch.log
+demo/work/
