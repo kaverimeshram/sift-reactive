@@ -1,0 +1,11 @@
+# Sift live run 2026-12-05T16:04:52Z
+- Sift vault deposit 30,000 tUSD, split across 3 markets: 0x6be83381dcb2f9eea0793933f9cfd516ff49cfa42dfdbcd24f8b5a4e57de74cf
+- Market 0: ordinary borrow 40,000: 0x33eead7d240593b819fb42e059fb573d872eb1fc70a8101c34ef09707a7ae398
+- Market 1: ordinary borrow 40,000: 0x40131824b7487b109cf4d501688c185659542ec33391e65de1e41ac31b87ada0
+- Market 2: ordinary borrow 40,000: 0xc6385fb4c76f28e3d16be0274926a5fc3b58df45b1965380d7f7206b65daa212
+- Vault per market before: 10000000000000000000000 10000000000000000000000 10000000000000000000000 
+- Market 2 collateral dumped on Uniswap v3: 0x6f17fb47f73340bcbfb8f5be263cb4dc10ff2f77118440e19ef32771cb60be72
+- Drain borrow on market 2 (block 67824448): 0x9faad86d5fe0bbb68766fd23934309ad8298d30ce28cf0a8ec63535ce6e33a57
+- Lasna reactive (model scored the trap, requested the move): 0xadd899c292a5e648be1af5a4068f7f986f2ae272c25185ec1b49894ab4c18231
+- Vault moved out of market 2 (block 67824455, 7 blocks / 1s after the drain): 0xf3dccb856778076cc217bde33c8fda4112a05129bc62bb2eeacc287766fa6f64
+- Vault per market after: 19900000114761386316363 10000000000000000000000 100000086410767861814 
