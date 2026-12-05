@@ -1,0 +1,13 @@
+lltv_bps=8600  columns: util_bps [3000, 5000, 7000, 8000, 9000, 9500, 9800, 10000] ; R=flagged .=not
+premium=    0 delta=   0  . . . . . . . .
+premium=    0 delta=2000  . . . . . . . .
+premium=    0 delta=5000  . . . . . . . .
+premium= 2000 delta=   0  . . . . . . . R
+premium= 2000 delta=2000  . . . . . . . R
+premium= 2000 delta=5000  . . . . . . . R
+premium=20000 delta=   0  . . . . . . . R
+premium=20000 delta=2000  . . . . . . . R
+premium=20000 delta=5000  . . . . . . . R
+premium=50000 delta=   0  . . . . . . R R
+premium=50000 delta=2000  . . . . . . R R
+premium=50000 delta=5000  . . . . . . R R

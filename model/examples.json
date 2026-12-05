@@ -1,0 +1,849 @@
+{
+ "0x0f9563442d64ab3bd3bcb27058db0b0d4046a4c46f0acd811dacae9551d2b129": {
+  "pair": "sdeUSD/USDC",
+  "chain": 1,
+  "rows": [
+   {
+    "days_to_stuck": -7,
+    "features": [
+     10000,
+     815,
+     11,
+     9150
+    ],
+    "out": 307846520,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -6,
+    "features": [
+     10000,
+     0,
+     28,
+     9150
+    ],
+    "out": 307917625,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -5,
+    "features": [
+     10000,
+     0,
+     27,
+     9150
+    ],
+    "out": 307917625,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -4,
+    "features": [
+     10000,
+     0,
+     50000,
+     9150
+    ],
+    "out": 588425280,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -3,
+    "features": [
+     10000,
+     0,
+     50000,
+     9150
+    ],
+    "out": 588425280,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -2,
+    "features": [
+     10000,
+     0,
+     50000,
+     9150
+    ],
+    "out": 588425280,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -1,
+    "features": [
+     10000,
+     0,
+     50000,
+     9150
+    ],
+    "out": 588425280,
+    "risky": true
+   }
+  ]
+ },
+ "0x83b7ad16905809ea36482f4fbf6cfee9c9f316d128de9a5da1952607d5e4df5e": {
+  "pair": "csUSDL/USDC",
+  "chain": 1,
+  "rows": [
+   {
+    "days_to_stuck": -7,
+    "features": [
+     5440,
+     725,
+     -5000,
+     9650
+    ],
+    "out": -196724845,
+    "risky": false
+   },
+   {
+    "days_to_stuck": -6,
+    "features": [
+     5557,
+     117,
+     -5000,
+     9650
+    ],
+    "out": -196724845,
+    "risky": false
+   },
+   {
+    "days_to_stuck": -5,
+    "features": [
+     5564,
+     7,
+     -5000,
+     9650
+    ],
+    "out": -196724845,
+    "risky": false
+   },
+   {
+    "days_to_stuck": -3,
+    "features": [
+     5525,
+     460,
+     -5000,
+     9650
+    ],
+    "out": -196724845,
+    "risky": false
+   },
+   {
+    "days_to_stuck": -2,
+    "features": [
+     5532,
+     6,
+     -5000,
+     9650
+    ],
+    "out": -196724845,
+    "risky": false
+   },
+   {
+    "days_to_stuck": -1,
+    "features": [
+     9495,
+     3964,
+     -5000,
+     9650
+    ],
+    "out": -53041152,
+    "risky": false
+   }
+  ]
+ },
+ "0xb7ad412532006bf876534ccae59900ddd9d1d1e394959065cb39b12b22f94ff5": {
+  "pair": "agETH/WETH",
+  "chain": 1,
+  "rows": [
+   {
+    "days_to_stuck": -7,
+    "features": [
+     10000,
+     0,
+     23,
+     9150
+    ],
+    "out": 307917625,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -6,
+    "features": [
+     10000,
+     0,
+     30,
+     9150
+    ],
+    "out": 307938547,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -5,
+    "features": [
+     10000,
+     0,
+     32,
+     9150
+    ],
+    "out": 307938547,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -4,
+    "features": [
+     10000,
+     0,
+     -6,
+     9150
+    ],
+    "out": 307725232,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -3,
+    "features": [
+     10000,
+     0,
+     26,
+     9150
+    ],
+    "out": 307917625,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -2,
+    "features": [
+     10000,
+     0,
+     25,
+     9150
+    ],
+    "out": 307917625,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -1,
+    "features": [
+     10000,
+     0,
+     30,
+     9150
+    ],
+    "out": 307938547,
+    "risky": true
+   }
+  ]
+ },
+ "0x3c16c2d107caade490b1d513ccc54cbd06a30f20ad6a9aaad8c744413872514a": {
+  "pair": "ynETHx/wstETH",
+  "chain": 1,
+  "rows": [
+   {
+    "days_to_stuck": -7,
+    "features": [
+     10000,
+     0,
+     256,
+     9150
+    ],
+    "out": 309205854,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -6,
+    "features": [
+     10000,
+     0,
+     3,
+     9150
+    ],
+    "out": 307796337,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -5,
+    "features": [
+     10000,
+     0,
+     -2,
+     9150
+    ],
+    "out": 307775415,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -4,
+    "features": [
+     10000,
+     0,
+     25,
+     9150
+    ],
+    "out": 307917625,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -3,
+    "features": [
+     10000,
+     0,
+     28,
+     9150
+    ],
+    "out": 307917625,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -1,
+    "features": [
+     10000,
+     0,
+     9,
+     9150
+    ],
+    "out": 307796337,
+    "risky": true
+   }
+  ]
+ },
+ "0xf0edbb36183591ff28c56fdb283fdd6896cf1298990e5913208902adb87d2b75": {
+  "pair": "ynETHx/WETH",
+  "chain": 1,
+  "rows": [
+   {
+    "days_to_stuck": -7,
+    "features": [
+     10000,
+     0,
+     6,
+     9150
+    ],
+    "out": 307796337,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -6,
+    "features": [
+     10000,
+     0,
+     0,
+     9150
+    ],
+    "out": 307775415,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -5,
+    "features": [
+     10000,
+     0,
+     19,
+     9150
+    ],
+    "out": 307867442,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -4,
+    "features": [
+     10000,
+     0,
+     30,
+     9150
+    ],
+    "out": 307938547,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -3,
+    "features": [
+     10000,
+     0,
+     -3,
+     9150
+    ],
+    "out": 307725232,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -2,
+    "features": [
+     10000,
+     0,
+     11,
+     9150
+    ],
+    "out": 307846520,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -1,
+    "features": [
+     10000,
+     0,
+     2,
+     9150
+    ],
+    "out": 307796337,
+    "risky": true
+   }
+  ]
+ },
+ "0xfae6c3fca4d2fe61c62d29541e84a728b660a0dbc99217750c1080a8fc7d0e45": {
+  "pair": "PT-eUSDE-14AUG2025/USDC",
+  "chain": 1,
+  "rows": [
+   {
+    "days_to_stuck": -7,
+    "features": [
+     10000,
+     0,
+     49,
+     9150
+    ],
+    "out": 308059835,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -6,
+    "features": [
+     10000,
+     0,
+     174,
+     9150
+    ],
+    "out": 308729041,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -5,
+    "features": [
+     10000,
+     0,
+     10,
+     9150
+    ],
+    "out": 307846520,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -4,
+    "features": [
+     10000,
+     0,
+     11,
+     9150
+    ],
+    "out": 307846520,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -1,
+    "features": [
+     7142,
+     9,
+     13,
+     9150
+    ],
+    "out": -272467281,
+    "risky": false
+   }
+  ]
+ },
+ "0x66c19b7c49ce674e964eb917d117d987b693f508f2c1e3f71ac914454ed42e13": {
+  "pair": "savETH/WETH",
+  "chain": 1,
+  "rows": [
+   {
+    "days_to_stuck": -6,
+    "features": [
+     9553,
+     1,
+     -401,
+     9450
+    ],
+    "out": -5348193,
+    "risky": false
+   },
+   {
+    "days_to_stuck": -4,
+    "features": [
+     9999,
+     0,
+     -415,
+     9450
+    ],
+    "out": 339039731,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -3,
+    "features": [
+     4201,
+     -5798,
+     -395,
+     9450
+    ],
+    "out": -227024107,
+    "risky": false
+   },
+   {
+    "days_to_stuck": -2,
+    "features": [
+     4202,
+     2,
+     -407,
+     9450
+    ],
+    "out": -227024107,
+    "risky": false
+   },
+   {
+    "days_to_stuck": -1,
+    "features": [
+     103,
+     -4100,
+     -396,
+     9450
+    ],
+    "out": -227024107,
+    "risky": false
+   }
+  ]
+ },
+ "0xff0f2bd52ca786a4f8149f96622885e880222d8bed12bbbf5950296be8d03f89": {
+  "pair": "USR/USDC",
+  "chain": 8453,
+  "rows": [
+   {
+    "days_to_stuck": -7,
+    "features": [
+     10000,
+     0,
+     50000,
+     9150
+    ],
+    "out": 588425280,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -6,
+    "features": [
+     10000,
+     0,
+     50000,
+     9150
+    ],
+    "out": 588425280,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -5,
+    "features": [
+     10000,
+     0,
+     50000,
+     9150
+    ],
+    "out": 588425280,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -4,
+    "features": [
+     10000,
+     0,
+     50000,
+     9150
+    ],
+    "out": 588425280,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -3,
+    "features": [
+     10000,
+     0,
+     50000,
+     9150
+    ],
+    "out": 588425280,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -2,
+    "features": [
+     10000,
+     0,
+     50000,
+     9150
+    ],
+    "out": 588425280,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -1,
+    "features": [
+     10000,
+     0,
+     50000,
+     9150
+    ],
+    "out": 588425280,
+    "risky": true
+   }
+  ]
+ },
+ "0x8eaf7b29f02ba8d8c1d7aeb587403dcb16e2e943e4e2f5f94b0963c2386406c9": {
+  "pair": "PAXG/USDC",
+  "chain": 1,
+  "rows": [
+   {
+    "days_to_stuck": -7,
+    "features": [
+     10000,
+     0,
+     50000,
+     9150
+    ],
+    "out": 588425280,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -6,
+    "features": [
+     10000,
+     0,
+     50000,
+     9150
+    ],
+    "out": 588425280,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -5,
+    "features": [
+     10000,
+     0,
+     50000,
+     9150
+    ],
+    "out": 588425280,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -4,
+    "features": [
+     10000,
+     0,
+     50000,
+     9150
+    ],
+    "out": 588425280,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -3,
+    "features": [
+     10000,
+     0,
+     50000,
+     9150
+    ],
+    "out": 588425280,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -2,
+    "features": [
+     10000,
+     0,
+     50000,
+     9150
+    ],
+    "out": 588425280,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -1,
+    "features": [
+     10000,
+     0,
+     50000,
+     9150
+    ],
+    "out": 588425280,
+    "risky": true
+   }
+  ]
+ },
+ "0x6b52694164c1c86d6e834b05b8d35eb5d178ca2587a059143ac8b159a4dcf225": {
+  "pair": "KTA/USDC",
+  "chain": 8453,
+  "rows": [
+   {
+    "days_to_stuck": -7,
+    "features": [
+     9995,
+     2132,
+     3188,
+     7700
+    ],
+    "out": 286719455,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -6,
+    "features": [
+     9981,
+     -14,
+     3100,
+     7700
+    ],
+    "out": 275409814,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -5,
+    "features": [
+     9771,
+     -210,
+     3854,
+     7700
+    ],
+    "out": 117447015,
+    "risky": false
+   },
+   {
+    "days_to_stuck": -4,
+    "features": [
+     10000,
+     229,
+     4080,
+     7700
+    ],
+    "out": 295573926,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -3,
+    "features": [
+     9070,
+     -930,
+     4271,
+     7700
+    ],
+    "out": -361008839,
+    "risky": false
+   },
+   {
+    "days_to_stuck": -2,
+    "features": [
+     10000,
+     930,
+     4513,
+     7700
+    ],
+    "out": 298008174,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -1,
+    "features": [
+     9954,
+     -46,
+     4679,
+     7700
+    ],
+    "out": 263405846,
+    "risky": true
+   }
+  ]
+ },
+ "0x394494c539655eb489089b33eba5119ff7e322646cac3fa3e817814164bab094": {
+  "pair": "PAXG/wUSDL",
+  "chain": 1,
+  "rows": [
+   {
+    "days_to_stuck": -7,
+    "features": [
+     10000,
+     0,
+     16,
+     7700
+    ],
+    "out": 272783173,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -6,
+    "features": [
+     10000,
+     0,
+     -23,
+     7700
+    ],
+    "out": 272544737,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -5,
+    "features": [
+     10000,
+     0,
+     -6,
+     7700
+    ],
+    "out": 272640963,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -4,
+    "features": [
+     10000,
+     0,
+     37,
+     7700
+    ],
+    "out": 272879340,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -3,
+    "features": [
+     9998,
+     -2,
+     8,
+     7700
+    ],
+    "out": 271160341,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -2,
+    "features": [
+     10000,
+     2,
+     3,
+     7700
+    ],
+    "out": 272712068,
+    "risky": true
+   },
+   {
+    "days_to_stuck": -1,
+    "features": [
+     10000,
+     0,
+     27,
+     7700
+    ],
+    "out": 272854278,
+    "risky": true
+   }
+  ]
+ }
+}

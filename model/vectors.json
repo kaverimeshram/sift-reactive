@@ -1,0 +1,70 @@
+{
+ "about": "features -> out from infer_int.infer with weights.json",
+ "vectors": [
+  {
+   "features": [
+    10000,
+    0,
+    -2,
+    9150
+   ],
+   "out": 307775415,
+   "risky": true,
+   "label": 1,
+   "market_key": "0x3c16c2d107caade490b1d513ccc54cbd06a30f20ad6a9aaad8c744413872514a",
+   "ts": 1782518400
+  },
+  {
+   "features": [
+    10000,
+    0,
+    25,
+    9150
+   ],
+   "out": 307917625,
+   "risky": true,
+   "label": 1,
+   "market_key": "0x3c16c2d107caade490b1d513ccc54cbd06a30f20ad6a9aaad8c744413872514a",
+   "ts": 1782604800
+  },
+  {
+   "features": [
+    10000,
+    0,
+    12,
+    9150
+   ],
+   "out": 307846520,
+   "risky": true,
+   "label": 1,
+   "market_key": "0xb7ad412532006bf876534ccae59900ddd9d1d1e394959065cb39b12b22f94ff5",
+   "ts": 1793232000
+  },
+  {
+   "features": [
+    9319,
+    225,
+    8,
+    9150
+   ],
+   "out": -218181676,
+   "risky": false,
+   "label": 0,
+   "market_key": "0x1e9d614631a7df0ec07fb05b2c8cb2491575fd1a63a33bf187a6afb295a4fc64",
+   "ts": 1782950400
+  },
+  {
+   "features": [
+    8845,
+    104,
+    -9,
+    8600
+   ],
+   "out": -355770235,
+   "risky": false,
+   "label": 0,
+   "market_key": "0xbf02d6c6852fa0b8247d5514d0c91e6c1fbde9a168ac3fd2033028b5ee5ce6d0",
+   "ts": 1771372800
+  }
+ ]
+}

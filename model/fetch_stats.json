@@ -1,0 +1,18 @@
+{
+ "plan": {
+  "cand_pos": 167,
+  "dropped_pos_small(peak supply<10k USD)": 49,
+  "cand_neg": 474,
+  "dropped_neg_small": 91,
+  "dropped_ambiguous_neg": 20,
+  "dropped_pos_clone_cap": 22
+ },
+ "dropped_rows": {
+  "no_util_24h_ago|0": 37,
+  "no_usd_price|0": 206,
+  "no_usd_price|1": 1711,
+  "oracle_reverted_or_missing|1": 189,
+  "no_util_24h_ago|1": 6
+ },
+ "rows": 4241
+}
